@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" role="img" aria-label="NoorCrescent">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2c17a"/><stop offset="1" stop-color="#b8903f"/></linearGradient>
+    <mask id="m"><rect width="64" height="64" fill="#fff"/><circle cx="40" cy="27" r="20" fill="#000"/></mask>
+  </defs>
+  <circle cx="30" cy="32" r="24" fill="url(#g)" mask="url(#m)"/>
+  <circle cx="49" cy="14" r="2.6" fill="#c9a55a"/>
+  <text x="66" y="42" font-family="'Playfair Display',Georgia,serif" font-size="27" font-weight="600" letter-spacing=".5" fill="#0f1b3d">Noor<tspan fill="#b8903f">Crescent</tspan></text>
+</svg>
