@@ -140,11 +140,7 @@
       if (!r.ok || !CFG.ok) throw new Error(CFG.error || 'config');
     } catch (e) {
       console.error(e);
-      const fp = tierOf(LINE)?.whop_plan;
-      if (!fp) return unavailable('Checkout is being set up. Please check back shortly or contact us.');
-      $('#card-container').innerHTML = `<div style="padding:1.2rem 0;text-align:center"><a class="co-btn" style="display:block;text-decoration:none" href="https://whop.com/checkout/${esc(fp)}">Continue to secure payment</a><p class="co-loading" style="margin-top:.6rem">You'll finish paying on our secure payment page.</p></div>`;
-      $('#pay-btn').hidden = true;
-      return;
+      return unavailable('Secure payment is temporarily unavailable. Please refresh in a moment or contact us.');
     }
     const missing = cartItems().find((i) => !CFG.plans?.[i.tier]);
     if (missing) return unavailable('A bundle in your cart is not available right now. Please contact us.');
