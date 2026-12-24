@@ -85,10 +85,26 @@
   /* ---------- sticky bar: show once the main button scrolls away ---------- */
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => $('#sticky').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0)).observe($('#atc'));
 
-  /* ---------- reviews (only real ones from catalog.json) ---------- */
+  /* ---------- reviews (real customer reviews from catalog.json → store.reviews) ---------- */
   function renderReviews(list) {
     if (!list?.length) return;
-    $('#rev-track').innerHTML = list.map((r) => `<article class="rev">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : ''}<div><span class="st">${'★'.repeat(r.stars || 5)}</span> <b>${esc(r.author)}</b><span class="vb">✓ Verified Buyer</span><p>${esc(r.text)}</p></div></article>`).join('');
+    const AR = /[\u0600-\u06FF]/;
+    const lead = (t) => {
+      t = String(t);
+      const a = t.match(/^([\u0600-\u06FF][^A-Za-z]*?)(?=[A-Za-z])/); // review that opens in Arabic
+      if (a) return `<bdi class="ar" dir="rtl"><b>${esc(a[1].trim())}</b></bdi>${esc(t.slice(a[1].length))}`;
+      const m = t.match(/^(.+?[!.?])(\s|$)/);
+      return m && !AR.test(m[1]) ? `<b>${esc(m[1])}</b>${esc(t.slice(m[1].length))}` : esc(t);
+    };
+    $('#rev-track').innerHTML = list.map((r) => `<article class="rev"><span class="st" aria-label="${r.stars || 5} out of 5 stars">${'★'.repeat(r.stars || 5)}</span><p>${lead(r.text)}</p><span class="who">✓ ${r.author ? esc(r.author) + ' · ' : ''}Verified customer</span></article>`).join('');
+    $('#rev-dots').innerHTML = list.map(() => '<i></i>').join('');
+    const tr = $('#rev-track'), cards = $$('.rev', tr);
+    const idx = () => cards.reduce((best, c, i) => Math.abs(c.offsetLeft - tr.scrollLeft - (tr.clientWidth - c.clientWidth) / 2) < Math.abs(cards[best].offsetLeft - tr.scrollLeft - (tr.clientWidth - cards[best].clientWidth) / 2) ? i : best, 0);
+    const show = () => { const k = idx(); $$('#rev-dots i').forEach((d, i) => d.classList.toggle('on', i === k)); };
+    const to = (k) => { const c = cards[(k + cards.length) % cards.length]; tr.scrollTo({ left: c.offsetLeft - (tr.clientWidth - c.clientWidth) / 2, behavior: 'smooth' }); };
+    tr.addEventListener('scroll', () => requestAnimationFrame(show), { passive: true });
+    $('#rev-prev').onclick = () => to(idx() - 1); $('#rev-next').onclick = () => to(idx() + 1);
+    show();
     $('#reviews').hidden = false;
   }
 

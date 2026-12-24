@@ -77,6 +77,14 @@
   </div>
 </section>
 
+<!-- REVIEWS (real customer reviews: data/catalog.json → store.reviews) -->
+<section class="reviews" id="reviews" hidden>
+  <div class="wrap"><p class="eyebrow"><span class="stars-gold">★★★★★</span> Loved by Muslim families</p><h2>Their homes, <em>lit for Ramadan.</em></h2></div>
+  <div class="rev-track" id="rev-track"></div>
+  <div class="rev-nav"><button id="rev-prev" aria-label="Previous review"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><div class="rev-dots" id="rev-dots"></div><button id="rev-next" class="dark-b" aria-label="Next review"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  <div class="wrap"><button class="btn btn-navy js-atc">Add to cart</button></div>
+</section>
+
 <!-- COMPARISON -->
 <section class="compare-sec">
   <div class="wrap">
@@ -108,12 +116,6 @@
     </ol>
     <button class="btn btn-navy js-atc">Add to cart</button>
   </div>
-</section>
-
-<!-- REVIEWS (shown only when real reviews are added to data/catalog.json → store.reviews) -->
-<section class="reviews" id="reviews" hidden>
-  <div class="wrap"><p class="eyebrow">Loved by Muslim families</p><h2>Their homes, <em>lit for Ramadan.</em></h2></div>
-  <div class="rev-track" id="rev-track"></div>
 </section>
 
 <!-- FAQ -->

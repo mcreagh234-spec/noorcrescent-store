@@ -119,14 +119,22 @@ section .btn{margin-top:30px}
 .chips span{background:var(--cream-2);border:1px solid var(--sand);padding:8px 14px;border-radius:99px;font-weight:600;font-size:.86rem;color:var(--navy)}
 
 /* reviews */
-.rev-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 20px 6px;scrollbar-width:none}
+.stars-gold{color:var(--gold);letter-spacing:2px;margin-right:6px}
+.reviews .eyebrow{letter-spacing:.08em;text-transform:none;font-size:.98rem;color:var(--ink);font-weight:500}
+.rev-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 7% 8px;scrollbar-width:none}
 .rev-track::-webkit-scrollbar{display:none}
-.rev{flex:0 0 86%;max-width:420px;scroll-snap-align:center;background:#fff;border:1px solid var(--sand);border-radius:var(--r);overflow:hidden}
-.rev img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.rev div{padding:18px}
-.rev .st{color:var(--gold);letter-spacing:2px}
-.rev b{color:var(--navy)}.rev .vb{color:var(--navy);font-size:.82rem;font-weight:600;margin-left:6px}
-.rev p{margin-top:8px;color:var(--ink);font-size:.95rem}
+.rev{flex:0 0 86%;max-width:460px;scroll-snap-align:center;background:var(--cream-2);border:1px solid var(--sand);border-radius:var(--r);padding:26px 24px;display:flex;flex-direction:column;gap:14px;min-height:230px}
+.rev .st{color:var(--gold);font-size:1.35rem;letter-spacing:3px}
+.rev p{font-size:1.08rem;line-height:1.55;color:var(--ink);flex:1}
+.rev p b{color:var(--navy)}
+.rev .ar{display:block;font-size:1.15rem;margin-bottom:4px}
+.rev .who{font-size:.9rem;color:var(--mute);font-weight:500}
+.rev-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
+.rev-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--sand);display:grid;place-items:center;color:var(--navy)}
+.rev-nav button.dark-b{background:var(--navy);border-color:var(--navy);color:#fff}
+.rev-dots{display:flex;gap:6px}
+.rev-dots i{width:8px;height:8px;border-radius:4px;background:var(--sand);transition:.25s}
+.rev-dots i.on{width:24px;background:var(--navy)}
 
 /* faq */
 .faq{background:var(--cream-2)}

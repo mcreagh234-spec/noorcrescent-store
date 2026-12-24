@@ -16,7 +16,43 @@
    "facebook": ""
   },
   "videos": [],
-  "reviews": [],
+  "reviews": [
+   {
+    "stars": 5,
+    "author": "",
+    "text": "SubhanAllah! Such a beautiful addition to our home. It brings a peaceful Ramadan atmosphere. 🌙"
+   },
+   {
+    "stars": 5,
+    "author": "",
+    "text": "Absolutely stunning! The crescent and star remind me of the beauty of Islam. Perfect for my prayer corner."
+   },
+   {
+    "stars": 5,
+    "author": "",
+    "text": "MashAllah, the details are gorgeous! It makes our home feel so warm and welcoming, especially during Ramadan."
+   },
+   {
+    "stars": 5,
+    "author": "",
+    "text": "May Allah bless everyone who created this beautiful piece. It’s more than decoration; it’s a reminder of the beauty of our faith. ❤️"
+   },
+   {
+    "stars": 5,
+    "author": "",
+    "text": "Beautiful Islamic decor! I placed it in our living room and everyone keeps asking where I got it."
+   },
+   {
+    "stars": 5,
+    "author": "",
+    "text": "ما شاء الله، قطعة جميلة جداً ❤️ It looks magical when illuminated. Perfect for Ramadan and Eid!"
+   },
+   {
+    "stars": 5,
+    "author": "",
+    "text": "Alhamdulillah, finally found something elegant to bring an Islamic touch to my home. Highly recommended!"
+   }
+  ],
   "featured_video": null,
   "reviews_title": "Their homes, lit for Ramadan",
   "logo": "images/logo.svg",
